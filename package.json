@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://kamelelmangalify.github.io/teacho-lms",
+  "homepage": "https://elmangalifykamel-2005.github.io/teacho-lms",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
