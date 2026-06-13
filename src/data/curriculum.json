@@ -1,0 +1,42 @@
+{
+  "curriculum": [
+    {
+      "dayIndex": 1,
+      "subjects": [
+        {
+          "name": "Math",
+          "topic": "Algebraic Expressions",
+          "textbookPages": "12-15",
+          "videoTitle": "Intro to Algebra",
+          "videoUrl": "https://www.youtube.com/embed/NybHckSEQBI"
+        },
+        {
+          "name": "Physics",
+          "topic": "Newton's First Law",
+          "textbookPages": "22-26",
+          "videoTitle": "Newton's Laws Explained",
+          "videoUrl": "https://www.youtube.com/embed/kKKM8Y-u7ds"
+        }
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "subjects": [
+        {
+          "name": "Biology",
+          "topic": "The Cell Cycle",
+          "textbookPages": "45-50",
+          "videoTitle": "Cell Division",
+          "videoUrl": "https://www.youtube.com/embed/QVCjdNxJreE"
+        },
+        {
+          "name": "Chemistry",
+          "topic": "Periodic Table Trends",
+          "textbookPages": "34-39",
+          "videoTitle": "Understanding the Elements",
+          "videoUrl": "https://www.youtube.com/embed/0RRVV4Diomg"
+        }
+      ]
+    }
+  ]
+}
