@@ -5,6 +5,7 @@ import VideoLibrary from './VideoLibrary';
 import Calendar from './Calendar';
 import Quiz from './Quiz';
 import Evaluation from './Evaluation';
+import HonorBoard from './HonorBoard';
 import { loginAnonymously, saveUserData, fetchUserData } from './firebase';
 
 function App() {
@@ -270,9 +271,11 @@ function App() {
       {currentView === 'library' ? (
         <VideoLibrary navigateTo={setCurrentView} />
       ) : currentView === 'quiz' ? (
-        <Quiz curriculumData={activeLesson} navigateTo={setCurrentView} />
+        <Quiz curriculumData={activeLesson} navigateTo={setCurrentView} setUserData={setUserData} userUid={userUid} />
       ) : currentView === 'evaluation' ? (
         <Evaluation userData={userData} navigateTo={setCurrentView} />
+      ) : currentView === 'honorboard' ? (
+        <HonorBoard userData={userData} navigateTo={setCurrentView} />
       ) : currentView === 'calendar' ? (
         <Calendar userData={userData} navigateTo={setCurrentView} />
       ) : currentView === 'dashboard' ? (

@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, signInAnonymously } from "firebase/auth";
-import { getFirestore, doc, setDoc, getDoc } from "firebase/firestore";
+import { getFirestore, doc, setDoc, getDoc, collection, getDocs } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDe-6AJARid1QdQJbPQm4FQz_3lbT-oopo",
@@ -49,4 +49,17 @@ export const fetchUserData = async (uid) => {
     console.error("Error fetching user data:", error);
   }
   return null;
+};
+
+// Helper to get all users for leaderboard
+export const fetchAllUsers = async () => {
+  try {
+    const usersCol = collection(db, "users");
+    const userSnapshot = await getDocs(usersCol);
+    const userList = userSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return userList;
+  } catch (error) {
+    console.error("Error fetching all users:", error);
+    return [];
+  }
 };

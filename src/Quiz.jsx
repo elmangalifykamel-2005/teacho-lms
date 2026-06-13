@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { saveUserData } from './firebase';
 
-function Quiz({ curriculumData, navigateTo }) {
+function Quiz({ curriculumData, navigateTo, setUserData, userUid }) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
   const [showResults, setShowResults] = useState(false);
@@ -38,8 +39,21 @@ function Quiz({ curriculumData, navigateTo }) {
   };
 
   const handleFinish = () => {
-    // In a real app, we'd save this score to Firebase here
-    alert(`Score saved: ${score}/${questions.length}`);
+    // Calculate XP (10 XP per correct answer)
+    const xpGained = score * 10;
+    
+    setUserData(prev => {
+      const newXp = (prev.xp || 0) + xpGained;
+      const newLevel = Math.floor(newXp / 100) + 1; // Level up every 100 XP
+      const updatedData = { ...prev, xp: newXp, level: newLevel };
+      
+      if (userUid) {
+        saveUserData(userUid, updatedData).catch(console.error);
+      }
+      return updatedData;
+    });
+
+    alert(`XP Gained: +${xpGained} XP!`);
     navigateTo('dashboard');
   };
 

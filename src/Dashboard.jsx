@@ -133,7 +133,7 @@ function Dashboard({ userData = {}, navigateTo, setActiveLesson }) {
         <div style={{ flex: 1, minWidth: '200px', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
            <button onClick={() => navigateTo('calendar')} className="pixel-btn" style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>📅 Full Schedule</button>
            <button onClick={() => navigateTo('evaluation')} className="pixel-btn" style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>📊 15-Day Eval</button>
-           <button className="pixel-btn" style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>🏆 Honor Board</button>
+           <button onClick={() => navigateTo('honorboard')} className="pixel-btn" style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>🏆 Honor Board</button>
            <button onClick={() => navigateTo('library')} className="pixel-btn" style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>📺 Video Library</button>
            <button onClick={() => navigateTo('onboarding')} className="pixel-btn" style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>💬 Ask Teacho</button>
         </div>
